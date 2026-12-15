@@ -298,6 +298,12 @@ def plot_curve(
     return fig, out_path
 
 
+def _close_figure(fig: object) -> None:
+    import matplotlib.pyplot as plt
+
+    plt.close(fig)
+
+
 def _show_and_close(fig: object) -> None:
     import matplotlib.pyplot as plt
 
@@ -400,6 +406,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.no_show:
         _show_and_close(fig)
+    else:
+        _close_figure(fig)
 
     return 2 if warnings else 0
 
