@@ -1,7 +1,7 @@
 # JFET Analyzer — เอกสารออกแบบ
 
 **รายวิชา:** ENG29 2121 · Lab 05 (งานเดี่ยว)
-**สถานะ:** ฉบับร่างรอการตรวจและอนุมัติจากนักศึกษา
+**สถานะ:** อนุมัติแล้ว (ตรวจและอนุมัติโดยนักศึกษาเมื่อ 15 ธันวาคม 2026 — ดู §15)
 **วันที่:** 15 ธันวาคม 2026
 **เอกสารประกอบ:** `docs/ideas.md` (แนวคิดก่อนใช้ AI + AI Review), `docs/validation.md` (เขียนใน Step 7)
 
@@ -111,7 +111,7 @@ Plot     : outputs/transfer_curve.png
 - เส้นโหลดของ self-bias `VGS = -ID * RS` (เส้นประ สีเทา) ตัดให้อยู่ในกรอบแกน
 - จุด Q (สีส้ม) พร้อมคำกำกับ `Q (2.000 mA, -2.000 V)` เมื่ออยู่ในหน้าต่าง
 - มี grid, legend และชื่อกราฟที่ระบุ `IDSS` กับ `VP`
-- แถบคำเตือนสีแดงในรูปเมื่อมีคำเตือนเรื่องความสมเหตุสมผลของแบบจำลอง
+- แถบคำเตือนสีแดงในรูปเมื่อมีคำเตือน (ทั้งเรื่องความสมเหตุสมผลของแบบจำลองและหน้าต่างมุมมอง)
 - บันทึกก่อนเรียก `plt.show()` และเมื่อใช้ `--no-show` จะเลือก backend `Agg` ก่อน import pyplot
 
 ### 4.4 รหัสออก
@@ -319,8 +319,12 @@ def check_saturation(vgs_v: float, vds_v: float, vp_v: float) -> RegionCheck: ..
 # src/jfet_analyzer.py
 def build_parser() -> argparse.ArgumentParser: ...
 def validate(ns: argparse.Namespace) -> list[str]: ...
-def format_result(...) -> str: ...
-def plot_curve(..., out_path: Path, show: bool) -> Path: ...
+def _resolve_window(ns: argparse.Namespace) -> tuple[float, float, str | None]: ...
+def _format_result(ns, sol, vds_v, region, warnings, saved) -> list[str]: ...
+def plot_curve(*, idss_ma: float, vp_v: float, vgs_lo: float, vgs_hi: float,
+               rs_kohm: float, out_path: Path, show: bool,
+               q_point: tuple[float, float] | None = None,
+               warnings: tuple[str, ...] = ()) -> tuple[object, Path]: ...
 def main(argv: list[str] | None = None) -> int: ...
 ```
 
