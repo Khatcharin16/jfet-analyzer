@@ -50,21 +50,24 @@ def build_parser() -> argparse.ArgumentParser:
         type=float,
         action="append",
         metavar="V",
-        help="print ID at this VGS; repeatable",
+        help=(
+            "print ID at this VGS in V, then exit without a plot; "
+            "repeatable; model range VP <= VGS <= 0"
+        ),
     )
     parser.add_argument(
         "--vgs-min",
         type=float,
         default=None,
         metavar="V",
-        help="lower edge of the plotted view window (default: VP)",
+        help="lower edge of the plotted view window in V (default: VP)",
     )
     parser.add_argument(
         "--vgs-max",
         type=float,
         default=None,
         metavar="V",
-        help="upper edge of the plotted view window (default: 0 V)",
+        help="upper edge of the plotted view window in V (default: 0 V)",
     )
     parser.add_argument(
         "--out",
